@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farm Management System</title>
+</head>
+
+<body>
+
+    <h1>Farm Management System</h1>
+
+    <h2>Crop Management</h2>
+
+    {% if crops %}
+
+    <table border="1" cellpadding="10">
+
+        <thead>
+            <tr>
+                <th>Crop ID</th>
+                <th>Crop Name</th>
+                <th>Variety</th>
+                <th>Season</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for crop in crops %}
+
+            <tr>
+                <td>{{ crop.crop_id }}</td>
+                <td>{{ crop.crop_name }}</td>
+                <td>{{ crop.variety or 'N/A' }}</td>
+                <td>{{ crop.season or 'N/A' }}</td>
+                <td>{{ crop.status }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <p>No crop records found.</p>
+
+    {% endif %}
+
+</body>
+</html>
