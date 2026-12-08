@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | FarmCare
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Welcome Section -->
+<div class="welcome-section">
+
+    <div>
+        <h1>Welcome Back, Farmer! 👋</h1>
+
+        <p>
+            Here's what's happening on your farm today.
+        </p>
+    </div>
+
+    <div class="date-box">
+        <span>🌱</span>
+        Farm Overview
+    </div>
+
+</div>
+
+
+<!-- Summary Cards -->
+<div class="stats-container">
+
+    <div class="stat-card green-card">
+
+        <div class="stat-top">
+            <span>Total Crops</span>
+            <span class="stat-icon">🌾</span>
+        </div>
+
+        <h2>{{ crops|length }}</h2>
+
+        <p>Registered crops</p>
+
+    </div>
+
+
+    <div class="stat-card blue-card">
+
+        <div class="stat-top">
+            <span>Total Fields</span>
+            <span class="stat-icon">🗺️</span>
+        </div>
+
+        <h2>--</h2>
+
+        <p>Field statistics coming soon</p>
+
+    </div>
+
+
+    <div class="stat-card orange-card">
+
+        <div class="stat-top">
+            <span>Inventory Items</span>
+            <span class="stat-icon">📦</span>
+        </div>
+
+        <h2>--</h2>
+
+        <p>Inventory statistics coming soon</p>
+
+    </div>
+
+
+    <div class="stat-card purple-card">
+
+        <div class="stat-top">
+            <span>Total Expenses</span>
+            <span class="stat-icon">💰</span>
+        </div>
+
+        <h2>--</h2>
+
+        <p>Expense statistics coming soon</p>
+
+    </div>
+
+</div>
+
+
+<!-- Recent Crops Section -->
+<div class="content-card">
+
+    <div class="section-header">
+
+        <div>
+            <h2>Recent Crops</h2>
+
+            <p>Overview of your registered crops</p>
+        </div>
+
+        <a href="#" class="view-all">View All</a>
+
+    </div>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Crop ID</th>
+                    <th>Crop Name</th>
+                    <th>Variety</th>
+                    <th>Season</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for crop in crops %}
+
+                <tr>
+
+                    <td>{{ crop.crop_id }}</td>
+
+                    <td>{{ crop.crop_name }}</td>
+
+                    <td>{{ crop.variety or 'N/A' }}</td>
+
+                    <td>{{ crop.season or 'N/A' }}</td>
+
+                    <td>
+                        <span class="status-badge">
+                            {{ crop.status }}
+                        </span>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        No crop records found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
