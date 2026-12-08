@@ -1,0 +1,134 @@
+
+{% extends "base.html" %}
+
+{% block title %}Crop Management{% endblock %}
+
+{% block content %}
+
+<h1>Crop Management 🌱</h1>
+<p>Manage your farm crops here.</p>
+
+{% if message %}
+    <p class="message">{{ message }}</p>
+{% endif %}
+
+
+<!-- Add / Edit Crop Form -->
+
+<div class="content-card">
+
+    {% if crop %}
+        <h2>Edit Crop</h2>
+    {% else %}
+        <h2>Add New Crop</h2>
+    {% endif %}
+
+    <form method="POST"
+          action="{% if crop %}{{ url_for('edit_crop', crop_id=crop.crop_id) }}{% else %}{{ url_for('add_crop') }}{% endif %}">
+
+        <label>Crop Name</label>
+        <input type="text" name="crop_name"
+               value="{{ crop.crop_name if crop else '' }}"
+               placeholder="Enter crop name" required>
+
+        <label>Variety</label>
+        <input type="text" name="variety"
+               value="{{ crop.variety if crop and crop.variety else '' }}"
+               placeholder="Enter variety">
+
+        <label>Season</label>
+        <select name="season">
+            <option value="">Select Season</option>
+            <option value="Spring" {% if crop and crop.season == 'Spring' %}selected{% endif %}>Spring</option>
+            <option value="Summer" {% if crop and crop.season == 'Summer' %}selected{% endif %}>Summer</option>
+            <option value="Monsoon" {% if crop and crop.season == 'Monsoon' %}selected{% endif %}>Monsoon</option>
+            <option value="Winter" {% if crop and crop.season == 'Winter' %}selected{% endif %}>Winter</option>
+        </select>
+
+        
+        <label>Expected Yield</label>
+        <input type="number" name="expected_yield"
+               step="0.01" min="0"
+               value="{{ crop.expected_yield if crop and crop.expected_yield is not none else '' }}"
+               placeholder="Enter expected yield">
+
+        <label>Status</label>
+        <select name="status">
+            <option value="Planned" {% if not crop or crop.status == 'Planned' %}selected{% endif %}>Planned</option>
+            <option value="Growing" {% if crop and crop.status == 'Growing' %}selected{% endif %}>Growing</option>
+            <option value="Harvested" {% if crop and crop.status == 'Harvested' %}selected{% endif %}>Harvested</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+            {% if crop %}Update Crop{% else %}Add Crop{% endif %}
+        </button>
+
+        {% if crop %}
+            <a href="{{ url_for('crops') }}">Cancel</a>
+        {% endif %}
+
+    </form>
+
+</div>
+
+
+<!-- Crop Records Table -->
+
+<div class="content-card">
+
+    <h2>Registered Crops</h2>
+
+    <p>Total Crops: {{ crops|length }}</p>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Crop Name</th>
+            <th>Variety</th>
+            <th>Season</th>
+            <th>Yield</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for item in crops %}
+
+        <tr>
+            <td>{{ item.crop_id }}</td>
+            <td>{{ item.crop_name }}</td>
+            <td>{{ item.variety or 'N/A' }}</td>
+            <td>{{ item.season or 'N/A' }}</td>
+            <td>{{ item.expected_yield if item.expected_yield is not none else 'N/A' }}</td>
+            <td>{{ item.status }}</td>
+
+            <td>
+                <a href="{{ url_for('edit_crop', crop_id=item.crop_id) }}">
+                    Edit
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('delete_crop', crop_id=item.crop_id) }}"
+                      onsubmit="return confirm('Delete this crop?')">
+
+                    <button type="submit">Delete</button>
+
+                </form>
+            </td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="7">No crops found.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}
