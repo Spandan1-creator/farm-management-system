@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Farm Management System{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <h2>Farm<span>Care</span></h2>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav class="navigation">
+                <a href="{{ url_for('home') }}" class="nav-link active">▦ Dashboard</a>
+                <a href="#" class="nav-link">🌾 Crop Management</a>
+                <a href="#" class="nav-link">🗺️ Field Management</a>
+                <a href="#" class="nav-link">📦 Inventory</a>
+                <a href="#" class="nav-link">💰 Expenses</a>
+                <a href="#" class="nav-link">🛒 Sales</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-link">⚙️ Settings</a>
+                <a href="#" class="nav-link">↪ Logout</a>
+            </div>
+
+            <div class="sidebar-footer">
+                Farm Management System
+                <br>
+                <small>Version 1.0</small>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div>
+                    <h3>Farm Management</h3>
+                    <p>Manage your farm efficiently</p>
+                </div>
+
+                <div class="profile">
+                    <span class="profile-icon">👨‍🌾</span>
+                    <div>
+                        <strong>Farm Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Other pages appear here -->
+            <section class="page-content">
+                {% block content %}{% endblock %}
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
