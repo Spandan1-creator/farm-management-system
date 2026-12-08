@@ -23,7 +23,7 @@ def home():
         crops = cursor.fetchall()
 
         #Sends records to HTML page
-        return render_template('index.html', crops=crops)
+        return render_template('dashboard.html', crops=crops)
 
     except Exception as e:
         return f"An error occurred: {str(e)}"
